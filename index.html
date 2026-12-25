@@ -100,6 +100,8 @@ ul.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 
 .navwrap{margin:22px 0 0}
 .navwrap .nav{margin:0}
+#nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (min-width:768px){#nav{grid-template-columns:repeat(9,minmax(0,1fr))}}
 .navcap{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--ink2)}
 .papers{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .tab.paper{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;font-size:13px;font-weight:600}
@@ -215,7 +217,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navOpen){navOpen=false;render();}});
 document.getElementById('nav').innerHTML=LEC.map(n=>'<button type="button" class="tab" data-lec="'+n+'" aria-pressed="false" title="'+esc(lecOf(n).en)+'" aria-label="محاضرة '+n+'">'+n+'</button>').join('');
-document.getElementById('pnav').innerHTML=DATA.papers.map(p=>'<button type="button" class="tab paper" data-pap="'+p.id+'" aria-pressed="false" title="'+esc(p.name)+'"><span>'+esc(p.short)+'</span><b>'+byPaper[p.id].length+'</b></button>').join('');
+document.getElementById('pnav').innerHTML=DATA.papers.map(p=>'<button type="button" class="tab paper" data-pap="'+p.id+'" aria-pressed="false" title="'+esc(p.name)+'"><span dir="ltr">'+esc(p.short)+' · <b>'+byPaper[p.id].length+'</b></span></button>').join('');
 load();
 render();
 </script>
