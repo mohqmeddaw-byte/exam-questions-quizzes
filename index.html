@@ -124,7 +124,6 @@ function renderHome(){
   const nextra=lects.filter(l=>l.extra).reduce((a,l)=>a+l.q.length,0);
   $('stats').innerHTML=`<span class="chip"><b>${lects.filter(l=>l.q.length).length}</b> محاضرات</span>
     <span class="chip"><b>${total}</b> سؤال</span>
-    <span class="chip"><b>${lects.reduce((a,l)=>a+l.q.filter(q=>q.flag).length,0)}</b> ملاحظة على مفتاح الامتحان</span>
     ${nextra?`<span class="chip" style="border-color:rgba(251,191,36,.45);color:#fbbf24"><b>${nextra}</b> سؤال في «زيادات»</span>`:''}`;
   $('lectgrid').innerHTML=lects.map((l,i)=>`
     <div class="card" data-i="${i}">
